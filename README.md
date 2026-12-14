@@ -9,11 +9,27 @@ Ferramenta de segurança e *hardening* para ambientes Linux (Arch Linux), projet
 
 ## 📋 Pré-requisitos
 * Distribuição Linux (testado em Arch Linux)
+* `python` (Python 3)
 * `nftables` ativo
 * `apparmor` configurado no kernel
 
 ## ⚙️ Como usar
-*(Adicione aqui o comando principal para executar o seu script ou programa, ex: `sudo ./netguard.sh`)*
+
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com
+   cd netguard-linux-hardened
+   ```
+
+2. **Carregue o perfil do AppArmor (se aplicável):**
+   ```bash
+   sudo apparmor_parser -r apparmor/*
+   ```
+
+3. **Execute o NetGuard:**
+   ```bash
+   sudo python3 netguard.py
+   ```
 
 ## 👤 Autor
 Desenvolvido por **Antonio H. Santos** — [@antoniohsantos-dev](https://github.com)
