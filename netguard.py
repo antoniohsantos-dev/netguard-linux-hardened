@@ -91,7 +91,8 @@ def monitorar():
             erros_totais = atual['rx_errors'] + atual['tx_errors']
             drops_totais = atual['rx_dropped'] + atual['tx_dropped']
 
-            os.system('clear')
+            print("\033[2J\033[H", end="", flush=True)
+
             print("=" * 68)
             print(f" NETGUARD v2.0 - ARCH HARDENED | Interface: {iface.upper()}")
             print("=" * 68)

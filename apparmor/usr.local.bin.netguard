@@ -4,19 +4,21 @@ profile netguard /usr/local/bin/netguard.py {
   #include <abstractions/base>
   #include <abstractions/python>
 
-  # Capacidade minima para ler contadores do nftables via Netlink
   capability net_admin,
 
-  # Leitura apenas das metricas de rede e processos necessarios
+  /usr/local/bin/netguard.py r,
+
+  # Leitura das interfaces (links simbolicos e caminhos fisicos)
   /sys/class/net/ r,
   /sys/class/net/** r,
+  /sys/devices/** r,
   /proc/net/** r,
+  /proc/[0-9]*/net/** r,
 
-  # Execucao apenas dos binarios estritamente necessarios
+  # Binarios permitidos
   /usr/bin/python3.* ix,
   /usr/bin/nft ix,
   /usr/bin/ss ix,
-  /usr/bin/clear ix,
 
   # Bloqueia acesso a arquivos pessoais do usuario (/home)
   deny /home/** rwklx,
